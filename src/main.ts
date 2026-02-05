@@ -4,7 +4,6 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { AppModule } from './app.module';
-// import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import 'dotenv/config';
 
 async function bootstrap() {
@@ -21,14 +20,23 @@ async function bootstrap() {
     }),
   );
 
-  // app.useGlobalFilters(new HttpExceptionFilter());
-
   const config = new DocumentBuilder()
-    .setTitle('TaskFlow API')
-    .setDescription('Backend Engineering Challenge API')
+    .setTitle('Zoho TaskFlow API')
+    .setDescription(
+      'NestJS + Prisma + PostgreSQL backend (Auth, Users, Projects, Tasks, Comments, Activity Log)',
+    )
     .setVersion('1.0')
-    .addBearerAuth()
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'Paste: Bearer <accessToken>',
+      },
+      'jwt', // ✅ keep one consistent name everywhere: @ApiBearerAuth('jwt')
+    )
     .build();
+
   const doc = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('docs', app, doc);
 

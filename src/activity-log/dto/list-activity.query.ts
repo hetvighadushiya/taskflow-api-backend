@@ -1,22 +1,43 @@
+// dto/list-activity.query.ts
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ActivityAction } from '@prisma/client';
-import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsEnum, IsInt, IsOptional, IsUUID, Max, Min } from 'class-validator';
 
 export class ListActivityQuery {
   @ApiPropertyOptional({
-    example: ActivityAction.ASSIGNED,
-    enum: ActivityAction,
     description: 'Filter by action type',
+    enum: ActivityAction,
+    example: ActivityAction.ASSIGNED,
   })
   @IsOptional()
   @IsEnum(ActivityAction)
   action?: ActivityAction;
 
   @ApiPropertyOptional({
-    example: '247775f1-9668-4fbc-9045-2021dc9b114a',
-    description: 'Filter by projectId (UUID)',
+    description: 'Filter by project UUID',
+    // ✅ UPDATED (Zoho Project ID)
+    example: '93810d6c-430f-459e-ba3e-fafe4861b4bc',
   })
   @IsOptional()
   @IsUUID()
   projectId?: string;
+
+  @ApiPropertyOptional({
+    example: 1,
+    description: 'Page number (starts from 1)',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @ApiPropertyOptional({ example: 10, description: 'Items per page (max 100)' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(100)
+  limit?: number = 10;
 }

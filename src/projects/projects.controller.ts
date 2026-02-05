@@ -26,11 +26,12 @@ import { ProjectsService } from './projects.service';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { AddProjectMemberDto } from './dto/add-project-member.dto';
 
-const EXAMPLE_USER_ID = '2afb156a-f75a-48e3-9b59-1300166d924e';
-const EXAMPLE_PROJECT_ID = '247775f1-9668-4fbc-9045-2021dc9b114a';
+const EXAMPLE_ADMIN_ID = '5ec37f9e-5420-4ca0-9305-868aef8c55ab'; // Hetvi
+const EXAMPLE_MEMBER_ID = '4af2c964-042a-468f-8189-f85177e747ed'; // Aashwi
+const EXAMPLE_PROJECT_ID = '93810d6c-430f-459e-ba3e-fafe4861b4bc'; // Zoho project
 
 @ApiTags('projects')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt') // ✅ must match main.ts
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('projects')
 export class ProjectsController {
@@ -42,10 +43,10 @@ export class ProjectsController {
     description: 'Project created successfully',
     example: {
       id: EXAMPLE_PROJECT_ID,
-      name: 'Zoho Project',
-      ownerId: EXAMPLE_USER_ID,
-      createdAt: '2026-02-04T10:15:57.181Z',
-      updatedAt: '2026-02-04T10:15:57.181Z',
+      name: 'Zoho Task Management',
+      ownerId: EXAMPLE_ADMIN_ID,
+      createdAt: '2026-02-05T11:49:44.459Z',
+      updatedAt: '2026-02-05T11:49:44.459Z',
       deletedAt: null,
     },
   })
@@ -64,17 +65,25 @@ export class ProjectsController {
     example: {
       data: [
         {
+          id: 'd2cac506-1b55-4c7f-8c3b-e51f4978b0d0',
+          name: 'Internal Workflow System',
+          ownerId: EXAMPLE_ADMIN_ID,
+          createdAt: '2026-02-05T11:48:54.694Z',
+          updatedAt: '2026-02-05T11:48:54.694Z',
+          deletedAt: null,
+        },
+        {
           id: EXAMPLE_PROJECT_ID,
-          name: 'Zoho Project',
-          ownerId: EXAMPLE_USER_ID,
-          createdAt: '2026-02-04T10:15:57.181Z',
-          updatedAt: '2026-02-04T10:15:57.181Z',
+          name: 'Zoho Task Management',
+          ownerId: EXAMPLE_ADMIN_ID,
+          createdAt: '2026-02-05T11:49:44.459Z',
+          updatedAt: '2026-02-05T11:49:44.459Z',
           deletedAt: null,
         },
       ],
       page: 1,
       limit: 10,
-      total: 1,
+      total: 2,
     },
   })
   @Get()
@@ -97,10 +106,10 @@ export class ProjectsController {
     description: 'Project details',
     example: {
       id: EXAMPLE_PROJECT_ID,
-      name: 'Zoho Project',
-      ownerId: EXAMPLE_USER_ID,
-      createdAt: '2026-02-04T10:15:57.181Z',
-      updatedAt: '2026-02-04T10:15:57.181Z',
+      name: 'Zoho Task Management',
+      ownerId: EXAMPLE_ADMIN_ID,
+      createdAt: '2026-02-05T11:49:44.459Z',
+      updatedAt: '2026-02-05T11:49:44.459Z',
       deletedAt: null,
     },
   })
@@ -109,7 +118,7 @@ export class ProjectsController {
     return this.projects.getProject(user, id);
   }
 
-  @ApiOperation({ summary: 'Soft delete project by id' })
+  @ApiOperation({ summary: 'Soft delete project by id (ADMIN only)' })
   @ApiParam({
     name: 'id',
     description: 'Project UUID',
@@ -118,11 +127,10 @@ export class ProjectsController {
   @ApiResponse({
     status: 200,
     description: 'Project deleted (soft delete)',
-    example: {
-      message: 'Project deleted successfully',
-    },
+    example: { message: 'Project deleted successfully' },
   })
   @Delete(':id')
+  @Roles(Role.ADMIN) // ✅ ONLY ADMIN can delete
   delete(@CurrentUser() user: JwtPayload, @Param('id') id: string) {
     return this.projects.deleteProject(user, id);
   }
@@ -141,7 +149,7 @@ export class ProjectsController {
     description: 'Member added',
     example: {
       projectId: EXAMPLE_PROJECT_ID,
-      userId: EXAMPLE_USER_ID,
+      userId: EXAMPLE_MEMBER_ID,
       message: 'Member added successfully',
     },
   })
@@ -167,11 +175,25 @@ export class ProjectsController {
     description: 'Project members list',
     example: [
       {
-        id: EXAMPLE_USER_ID,
-        name: 'Admin One',
-        email: 'admin@test.com',
+        id: EXAMPLE_ADMIN_ID,
+        name: 'Hetvi',
+        email: 'hetvi@test.com',
         role: 'ADMIN',
-        createdAt: '2026-02-04T06:54:48.734Z',
+        createdAt: '2026-02-05T11:39:36.619Z',
+      },
+      {
+        id: '3bb282c8-49e1-4a31-8673-96d50418c77e',
+        name: 'Khushi',
+        email: 'khushi@test.com',
+        role: 'MANAGER',
+        createdAt: '2026-02-05T11:39:18.904Z',
+      },
+      {
+        id: EXAMPLE_MEMBER_ID,
+        name: 'Aashwi',
+        email: 'aashwi@test.com',
+        role: 'MEMBER',
+        createdAt: '2026-02-05T11:39:28.060Z',
       },
     ],
   })

@@ -1,3 +1,4 @@
+// comments.controller.ts
 import {
   Body,
   Controller,
@@ -22,11 +23,12 @@ import { CommentsService } from './comments.service';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import type { JwtPayload } from '../common/types/jwt-payload.type';
 
-const EXAMPLE_TASK_ID = 'dd136069-c419-4aad-ab3e-36e60231d9eb';
-const EXAMPLE_USER_ID = '2afb156a-f75a-48e3-9b59-1300166d924e';
+const EXAMPLE_TASK_ID = 'acb998fc-f304-4cc4-8071-471ace76dbc9';
+
+const EXAMPLE_USER_ID = '5ec37f9e-5420-4ca0-9305-868aef8c55ab';
 
 @ApiTags('comments')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt-access')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller()
 export class CommentsController {

@@ -3,7 +3,7 @@ import { IsString, MinLength } from 'class-validator';
 
 export class CreateProjectDto {
   @ApiProperty({
-    example: 'Zoho Project',
+    example: 'Zoho Task Management',
     minLength: 2,
   })
   @IsString()

@@ -9,11 +9,11 @@ import {
 import { Role } from '@prisma/client';
 
 export class RegisterDto {
-  @ApiProperty({ example: 'Admin One' })
+  @ApiProperty({ example: 'Hetvi' })
   @IsString()
   name: string;
 
-  @ApiProperty({ example: 'admin@test.com' })
+  @ApiProperty({ example: 'hetvi@test.com' })
   @IsEmail()
   email: string;
 
@@ -22,7 +22,11 @@ export class RegisterDto {
   @MinLength(8)
   password: string;
 
-  @ApiPropertyOptional({ enum: Role, example: Role.ADMIN })
+  @ApiPropertyOptional({
+    enum: Role,
+    example: Role.ADMIN,
+    description: 'ADMIN / MANAGER / MEMBER',
+  })
   @IsOptional()
   @IsEnum(Role)
   role?: Role;

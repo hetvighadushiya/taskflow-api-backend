@@ -1,0 +1,266 @@
+-- admin register :
+
+http://localhost:3000/auth/register
+
+{
+  "name": "Hetvi",
+  "email": "hetvi@test.com",
+  "password": "Password@123",
+  "role": "ADMIN"
+}
+
+-- manager register :
+
+{
+  "name": "Khushi",
+  "email": "khushi@test.com",
+  "password": "Password@123",
+  "role": "MANAGER"
+}
+
+-- member register :
+
+{
+  "name": "Aashwi",
+  "email": "aashwi@test.com",
+  "password": "Password@123",
+  "role": "MEMBER"
+}
+
+==================================================================== all task done by admin
+-- admin log in: 
+
+http://localhost:3000/auth/login
+
+{
+    "email": "hetvi@test.com",
+    "password": "Password@123"
+}
+
+-- create project
+
+{
+  "name": "testing project"
+}
+
+-- view all project (admin)
+
+GET : http://localhost:3000/projects
+
+-- create task by admin
+
+http://localhost:3000/projects/fc227b0f-7cdb-4109-9c50-7574899ebddd(project id)/tasks
+
+{
+  "title": "Admin Task 1",
+  "description": "Create task flow, assignment, comments, and activity logs",
+  "status": "TODO",
+  "dueDate": "2026-02-12T10:00:00.000Z"
+}
+
+-- add member to project
+
+http://localhost:3000/projects/fc227b0f-7cdb-4109-9c50-7574899ebddd(project id)/members
+
+{
+  "userId": "4af2c964-042a-468f-8189-f85177e747ed"
+}
+
+-- assign to
+
+http://localhost:3000/tasks/57033c27-cb78-4b69-af28-a61b12598ae1(task id)/assign
+
+{
+  "userId": "4af2c964-042a-468f-8189-f85177e747ed"
+}
+
+-- get activity logs
+
+GET : http://localhost:3000/activity-log
+
+==================================================================== all task done by manager
+
+-- manager loh in
+
+http://localhost:3000/auth/login
+
+{
+  "email": "khushi@test.com",
+  "password": "Password@123"
+}
+
+-- create project by manager
+
+http://localhost:3000/projects
+
+{
+    "name": "manager's project"
+}
+
+--view all projects by manager
+
+get : http://localhost:3000/projects
+
+-- create task by manager
+
+http://localhost:3000/projects/d90ede62-cc89-4135-8c96-c1900cdc06a6(project id)/tasks
+{
+  "title": "Manager Task 1",
+  "description": "Task created by manager",
+  "status": "TODO",
+  "dueDate": "2026-02-15T10:00:00.000Z"
+}
+
+-- view all tasks of a project
+
+GET : http://localhost:3000/projects/d90ede62-cc89-4135-8c96-c1900cdc06a6(project id)/tasks
+
+
+--add member to project
+
+http://localhost:3000/projects/d90ede62-cc89-4135-8c96-c1900cdc06a6(project id)/members
+
+{
+  "userId": "4af2c964-042a-468f-8189-f85177e747ed"
+}
+
+-- update task by manager
+
+PATCH : http://localhost:3000/tasks/e2ac7e84-b190-434d-b956-fc3eb59d88ed(task id)
+
+{
+  "status": "IN_PROGRESS"
+}
+
+-- assign task by manager
+
+http://localhost:3000/tasks/e2ac7e84-b190-434d-b956-fc3eb59d88ed(taskid)/assign
+
+{
+  "userId": "4af2c964-042a-468f-8189-f85177e747ed"
+}
+
+-- view activity log
+
+GET : http://localhost:3000/activity-log
+
+-- delete project
+
+DELETE : http://localhost:3000/projects/d2cac506-1b55-4c7f-8c3b-e51f4978b0d0 
+
+{
+    "message": "Forbidden",
+    "error": "Forbidden",
+    "statusCode": 403
+}
+
+==================================================================== all task done by member
+
+-- member log in
+
+http://localhost:3000/auth/login
+
+{
+  "email": "aashwi@test.com",
+  "password": "Password@123"
+}
+
+-- members project
+
+http://localhost:3000/projects
+
+{
+    "name":"member's project"
+}
+{
+    "message": "Forbidden",
+    "error": "Forbidden",
+    "statusCode": 403
+}
+
+-- create task
+
+http://localhost:3000/projects/93810d6c-430f-459e-ba3e-fafe4861b4bc/tasks
+
+{
+  "title": "task by member",
+  "description": "This is first task",
+  "status": "TODO",
+  "dueDate": "2026-02-10T10:00:00.000Z"
+}
+
+
+-- assign task
+
+POST : http://localhost:3000/tasks/138efc08-26ee-48c5-ad17-aa09c365291d/assign
+
+{
+  "userId": "4af2c964-042a-468f-8189-f85177e747ed"
+}
+
+error:
+
+{
+    "message": "You are not allowed to assign tasks",
+    "error": "Forbidden",
+    "statusCode": 403
+}
+
+
+-- comment on task
+
+POST : http://localhost:3000/tasks/138efc08-26ee-48c5-ad17-aa09c365291d/comments
+
+{
+  "content": "This task looks good"
+}
+
+error:
+{
+    "message": "You are not allowed to comment on this task",
+    "error": "Forbidden",
+    "statusCode": 403
+}
+
+-- view all projects
+
+http://localhost:3000/projects
+
+
+OUTPUT :(only assigned task not all)
+
+{
+    "page": 1,
+    "limit": 10,
+    "total": 2,
+    "items": [
+        {
+            "id": "fc227b0f-7cdb-4109-9c50-7574899ebddd",
+            "name": "testing project",
+            "ownerId": "5ec37f9e-5420-4ca0-9305-868aef8c55ab",
+            "createdAt": "2026-02-05T13:01:53.534Z",
+            "updatedAt": "2026-02-05T13:01:53.534Z",
+            "deletedAt": null
+        },
+        {
+            "id": "93810d6c-430f-459e-ba3e-fafe4861b4bc",
+            "name": "Zoho Task Management",
+            "ownerId": "5ec37f9e-5420-4ca0-9305-868aef8c55ab",
+            "createdAt": "2026-02-05T11:49:44.459Z",
+            "updatedAt": "2026-02-05T11:49:44.459Z",
+            "deletedAt": null
+        }
+    ]
+}
+
+-- delete project
+
+http://localhost:3000/projects/d2cac506-1b55-4c7f-8c3b-e51f4978b0d0 
+
+{
+    "message": "Forbidden",
+    "error": "Forbidden",
+    "statusCode": 403
+}
+
+

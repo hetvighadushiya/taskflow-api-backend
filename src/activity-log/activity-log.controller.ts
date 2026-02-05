@@ -1,3 +1,4 @@
+// activity-log.controller.ts
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
 import {
   ApiBearerAuth,
@@ -11,10 +12,15 @@ import { RolesGuard } from '../common/guards/roles.guard';
 import { ActivityLogService } from './activity-log.service';
 import { ListActivityQuery } from './dto/list-activity.query';
 
-const EXAMPLE_PROJECT_ID = '247775f1-9668-4fbc-9045-2021dc9b114a';
+// ✅ UPDATED (Zoho Project ID)
+const EXAMPLE_PROJECT_ID = '93810d6c-430f-459e-ba3e-fafe4861b4bc';
+
+// (Optional: if you want consistent sample actors/entities too)
+const EXAMPLE_ADMIN_ID = '5ec37f9e-5420-4ca0-9305-868aef8c55ab';
+const EXAMPLE_TASK_ID = 'acb998fc-f304-4cc4-8071-471ace76dbc9';
 
 @ApiTags('activity-log')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt-access')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('activity-log')
 export class ActivityLogController {
@@ -44,9 +50,12 @@ export class ActivityLogController {
           id: 'a1b2c3d4-1111-2222-3333-444455556666',
           action: 'ASSIGNED',
           entityType: 'TASK',
-          entityId: 'dd136069-c419-4aad-ab3e-36e60231d9eb',
+          // ✅ UPDATED (Zoho Task ID)
+          entityId: EXAMPLE_TASK_ID,
+          // ✅ UPDATED (Zoho Project ID)
           projectId: EXAMPLE_PROJECT_ID,
-          actorId: '2afb156a-f75a-48e3-9b59-1300166d924e',
+          // ✅ UPDATED (Admin Hetvi ID)
+          actorId: EXAMPLE_ADMIN_ID,
           createdAt: '2026-02-05T08:40:00.000Z',
         },
       ],
@@ -56,11 +65,7 @@ export class ActivityLogController {
     },
   })
   @Get()
-  list(
-    @Query() q: ListActivityQuery,
-    @Query('page') page = '1',
-    @Query('limit') limit = '10',
-  ) {
-    return this.activity.list(q, Number(page), Number(limit));
+  list(@Query() q: ListActivityQuery) {
+    return this.activity.list(q, q.page ?? 1, q.limit ?? 10);
   }
 }

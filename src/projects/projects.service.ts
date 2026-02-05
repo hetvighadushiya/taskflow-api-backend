@@ -117,9 +117,9 @@ export class ProjectsService {
 
     if (!project) throw new NotFoundException('Project not found');
 
-    // Only owner or ADMIN can delete
-    if (!(user.role === Role.ADMIN || project.ownerId === user.sub)) {
-      throw new ForbiddenException('You are not allowed to delete project');
+    // ✅ ONLY ADMIN can delete
+    if (user.role !== Role.ADMIN) {
+      throw new ForbiddenException('Only ADMIN can delete project');
     }
 
     const now = new Date();
@@ -159,7 +159,6 @@ export class ProjectsService {
   }
 
   // ✅ Used by tasks service: ensure creator is member
-  // Your old logic auto-added membership; we keep it.
   async ensureMembership(projectId: string, userId: string) {
     const ok = await this.isMember(projectId, userId);
     if (!ok) {

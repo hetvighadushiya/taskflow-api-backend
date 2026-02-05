@@ -1,3 +1,4 @@
+// users.controller.ts
 import {
   Body,
   Controller,
@@ -19,10 +20,17 @@ import { RolesGuard } from '../common/guards/roles.guard';
 import { UsersService } from './users.service';
 import { UpdateUserDto } from './dto/update-user.dto';
 
-const EXAMPLE_USER_ID = '2afb156a-f75a-48e3-9b59-1300166d924e';
+// ✅ Admin Hetvi ID (updated)
+const EXAMPLE_ADMIN_ID = '5ec37f9e-5420-4ca0-9305-868aef8c55ab';
+
+// ✅ Manager Khushi ID (new example)
+const EXAMPLE_MANAGER_ID = '3bb282c8-49e1-4a31-8673-96d50418c77e';
+
+// ✅ Member Aashwi ID (new example)
+const EXAMPLE_MEMBER_ID = '4af2c964-042a-468f-8189-f85177e747ed';
 
 @ApiTags('users')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt-access')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('users')
 export class UsersController {
@@ -34,11 +42,25 @@ export class UsersController {
     description: 'Users list',
     example: [
       {
-        id: EXAMPLE_USER_ID,
-        name: 'Admin One',
-        email: 'admin@test.com',
+        id: EXAMPLE_ADMIN_ID,
+        name: 'Admin Hetvi',
+        email: 'hetvi@test.com',
         role: 'ADMIN',
         createdAt: '2026-02-04T06:54:48.734Z',
+      },
+      {
+        id: EXAMPLE_MANAGER_ID,
+        name: 'Manager Khushi',
+        email: 'khushi@test.com',
+        role: 'MANAGER',
+        createdAt: '2026-02-04T07:10:00.000Z',
+      },
+      {
+        id: EXAMPLE_MEMBER_ID,
+        name: 'Member Aashwi',
+        email: 'aashwi@test.com',
+        role: 'MEMBER',
+        createdAt: '2026-02-04T07:20:00.000Z',
       },
     ],
   })
@@ -51,15 +73,15 @@ export class UsersController {
   @ApiParam({
     name: 'id',
     description: 'User UUID',
-    example: EXAMPLE_USER_ID,
+    example: EXAMPLE_ADMIN_ID,
   })
   @ApiResponse({
     status: 200,
     description: 'User found',
     example: {
-      id: EXAMPLE_USER_ID,
-      name: 'Admin One',
-      email: 'admin@test.com',
+      id: EXAMPLE_ADMIN_ID,
+      name: 'Admin Hetvi',
+      email: 'hetvi@test.com',
       role: 'ADMIN',
       createdAt: '2026-02-04T06:54:48.734Z',
     },
@@ -73,15 +95,15 @@ export class UsersController {
   @ApiParam({
     name: 'id',
     description: 'User UUID',
-    example: EXAMPLE_USER_ID,
+    example: EXAMPLE_ADMIN_ID,
   })
   @ApiResponse({
     status: 200,
     description: 'User updated',
     example: {
-      id: EXAMPLE_USER_ID,
-      name: 'Updated Admin One',
-      email: 'admin@test.com',
+      id: EXAMPLE_ADMIN_ID,
+      name: 'Updated Admin Hetvi',
+      email: 'hetvi@test.com',
       role: 'ADMIN',
       createdAt: '2026-02-04T06:54:48.734Z',
       updatedAt: '2026-02-05T07:30:00.000Z',
@@ -96,7 +118,7 @@ export class UsersController {
   @ApiParam({
     name: 'id',
     description: 'User UUID',
-    example: EXAMPLE_USER_ID,
+    example: EXAMPLE_ADMIN_ID,
   })
   @ApiResponse({
     status: 200,

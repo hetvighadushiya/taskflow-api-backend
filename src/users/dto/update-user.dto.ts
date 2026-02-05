@@ -1,27 +1,20 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Role } from '@prisma/client';
 import { IsEmail, IsEnum, IsOptional, IsString } from 'class-validator';
+import { UserRole } from './create-user.dto';
 
 export class UpdateUserDto {
-  @ApiPropertyOptional({
-    example: 'updatedmember@test.com',
-  })
-  @IsOptional()
-  @IsEmail()
-  email?: string;
-
-  @ApiPropertyOptional({
-    example: 'Updated Member',
-  })
+  @ApiPropertyOptional({ example: 'Updated Khushi' })
   @IsOptional()
   @IsString()
   name?: string;
 
-  @ApiPropertyOptional({
-    example: Role.MANAGER,
-    enum: Role,
-  })
+  @ApiPropertyOptional({ example: 'updated@test.com' })
   @IsOptional()
-  @IsEnum(Role)
-  role?: Role;
+  @IsEmail()
+  email?: string;
+
+  @ApiPropertyOptional({ enum: UserRole, example: UserRole.MEMBER })
+  @IsOptional()
+  @IsEnum(UserRole)
+  role?: UserRole;
 }

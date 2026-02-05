@@ -1,3 +1,4 @@
+// dto/create-comment.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, MaxLength } from 'class-validator';
 

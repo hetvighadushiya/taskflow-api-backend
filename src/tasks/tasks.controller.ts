@@ -32,12 +32,12 @@ type JwtUser = {
   role: Role;
 };
 
-const EXAMPLE_USER_ID = '2afb156a-f75a-48e3-9b59-1300166d924e';
-const EXAMPLE_PROJECT_ID = '247775f1-9668-4fbc-9045-2021dc9b114a';
-const EXAMPLE_TASK_ID = 'dd136069-c419-4aad-ab3e-36e60231d9eb';
+const EXAMPLE_MEMBER_ID = '4af2c964-042a-468f-8189-f85177e747ed'; // Aashwi
+const EXAMPLE_PROJECT_ID = '93810d6c-430f-459e-ba3e-fafe4861b4bc'; // Zoho project
+const EXAMPLE_TASK_ID = 'acb998fc-f304-4cc4-8071-471ace76dbc9'; // Zoho task
 
 @ApiTags('tasks')
-@ApiBearerAuth()
+@ApiBearerAuth('jwt') // ✅ must match main.ts
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller()
 export class TasksController {
@@ -56,13 +56,14 @@ export class TasksController {
     example: {
       id: EXAMPLE_TASK_ID,
       projectId: EXAMPLE_PROJECT_ID,
-      title: 'Swagger testing task',
-      description: 'Create task from Swagger UI to verify it works',
+      title: 'Zoho Backend Initial Task',
+      description: 'Create task flow, assignment, comments, and activity logs',
       status: 'TODO',
-      assignedTo: EXAMPLE_USER_ID,
-      dueDate: '2026-02-10T10:00:00.000Z',
-      createdAt: '2026-02-05T05:00:00.000Z',
-      updatedAt: '2026-02-05T05:00:00.000Z',
+      assignedTo: null,
+      dueDate: '2026-02-12T10:00:00.000Z',
+      createdAt: '2026-02-05T11:52:34.704Z',
+      updatedAt: '2026-02-05T11:52:34.704Z',
+      deletedAt: null,
     },
   })
   @Post('projects/:id/tasks')
@@ -87,17 +88,17 @@ export class TasksController {
     name: 'status',
     required: false,
     enum: TaskStatus,
-    example: 'TODO',
+    example: TaskStatus.TODO,
   })
   @ApiQuery({
     name: 'assignedTo',
     required: false,
-    example: EXAMPLE_USER_ID,
+    example: EXAMPLE_MEMBER_ID,
   })
   @ApiQuery({
     name: 'dueDate',
     required: false,
-    example: '2026-02-10T10:00:00.000Z',
+    example: '2026-02-12T10:00:00.000Z',
   })
   @ApiQuery({ name: 'page', required: false, example: 1 })
   @ApiQuery({ name: 'limit', required: false, example: 10 })
@@ -109,10 +110,10 @@ export class TasksController {
         {
           id: EXAMPLE_TASK_ID,
           projectId: EXAMPLE_PROJECT_ID,
-          title: 'Swagger testing task',
-          status: 'IN_PROGRESS',
-          assignedTo: EXAMPLE_USER_ID,
-          dueDate: '2026-02-10T10:00:00.000Z',
+          title: 'Zoho Backend Initial Task',
+          status: 'TODO',
+          assignedTo: null,
+          dueDate: '2026-02-12T10:00:00.000Z',
         },
       ],
       page: 1,
@@ -132,7 +133,7 @@ export class TasksController {
       user,
       projectId,
       {
-        status: q.status ? (q.status as TaskStatus) : undefined,
+        status: q.status ? q.status : undefined,
         assignedTo: q.assignedTo,
         dueDate: q.dueDate,
       },
@@ -153,10 +154,10 @@ export class TasksController {
     description: 'Task updated successfully',
     example: {
       id: EXAMPLE_TASK_ID,
-      title: 'Swagger testing task (updated)',
-      status: 'DONE',
-      assignedTo: EXAMPLE_USER_ID,
-      updatedAt: '2026-02-05T06:00:00.000Z',
+      title: 'Zoho Backend Initial Task (Updated)',
+      status: 'IN_PROGRESS',
+      assignedTo: EXAMPLE_MEMBER_ID,
+      updatedAt: '2026-02-05T12:00:00.000Z',
     },
   })
   @Patch('tasks/:id')
@@ -180,9 +181,9 @@ export class TasksController {
     description: 'Task assigned successfully',
     example: {
       id: EXAMPLE_TASK_ID,
-      assignedTo: EXAMPLE_USER_ID,
-      status: 'IN_PROGRESS',
-      updatedAt: '2026-02-05T06:10:00.000Z',
+      assignedTo: EXAMPLE_MEMBER_ID,
+      status: 'TODO',
+      updatedAt: '2026-02-05T12:05:00.000Z',
     },
   })
   @Post('tasks/:id/assign')

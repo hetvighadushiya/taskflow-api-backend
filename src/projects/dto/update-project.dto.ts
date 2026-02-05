@@ -1,20 +1,12 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, MinLength } from 'class-validator';
+import { ApiProperty } from '@nestjs/swagger';
+import { IsString, MinLength } from 'class-validator';
 
-export class UpdateProjectDto {
-  @ApiPropertyOptional({
-    example: 'Zoho Project (Updated)',
+export class CreateProjectDto {
+  @ApiProperty({
+    example: 'Zoho Task Management',
     minLength: 2,
   })
-  @IsOptional()
   @IsString()
   @MinLength(2)
-  name?: string;
-
-  @ApiPropertyOptional({
-    example: 'Updated project description',
-  })
-  @IsOptional()
-  @IsString()
-  description?: string;
+  name: string;
 }
